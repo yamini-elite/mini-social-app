@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Social App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #1877f2;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            width: 500px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input[type="file"], input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #1877f2;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #145db2;
+        }
+
+        .post {
+            margin-top: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #fff;
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .post img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .caption {
+            margin-top: 8px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .likes {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .like-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .like-btn:hover {
+            color: red;
+        }
+
+        .comments {
+            margin-top: 10px;
+            padding-left: 10px;
+        }
+
+        .comment {
+            font-size: 14px;
+            color: #444;
+            margin-bottom: 5px;
+        }
+
+        .comment-form {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .comment-form input[type="text"] {
+            flex: 1;
+            padding: 6px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .comment-form button {
+            padding: 6px 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header>📸 Mini Social App</header>
+
+    <div class="container">
+        <!-- Upload form -->
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="image" required>
+            <input type="text" name="caption" placeholder="Write a caption..." required>
+            <button type="submit">Post</button>
+        </form>
+
+        <!-- Posts -->
+        {% for post in posts %}
+            <div class="post">
+                <img src="{{ url_for('static', filename='uploads/' + post.image) }}">
+                <p class="caption">{{ post.caption }}</p>
+                <div class="likes">
+                    <form action="/like/{{ loop.index0 }}" method="post">
+                        <button class="like-btn">❤️ Like</button>
+                    </form>
+                    <span>{{ post.likes }} likes</span>
+                </div>
+
+                <!-- Comments -->
+                <div class="comments">
+                    {% for comment in post.comments %}
+                        <p class="comment">💬 {{ comment }}</p>
+                    {% endfor %}
+                </div>
+
+                <!-- Add Comment -->
+                <form class="comment-form" action="/comment/{{ loop.index0 }}" method="post">
+                    <input type="text" name="comment" placeholder="Add a comment..." required>
+                    <button type="submit">Post</button>
+                </form>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
